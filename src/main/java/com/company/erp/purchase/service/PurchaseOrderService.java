@@ -31,7 +31,7 @@ public class PurchaseOrderService {
     public PurchaseOrderResponse create(PurchaseOrderRequest req) {
 
         PurchaseOrderEntity po = new PurchaseOrderEntity();
-        po.setSupplierId(req.supplierId);
+        po.setSupplierName(req.supplierName);
         po.setStatus(PurchaseOrderStatus.DRAFT);
         po.setExpectedDeliveryDate(req.expectedDeliveryDate);
 

@@ -40,8 +40,12 @@ public class GrnService {
 
     public GrnResponse create(GrnRequest req) {
 
+        PurchaseOrderEntity po = poRepo.findByIdWithItems(req.purchaseOrderId)
+                .orElseThrow(() -> new NotFoundException("PO not found"));
+
         GrnEntity grn = new GrnEntity();
-        grn.setSupplierName(req.supplierName);
+
+        grn.setPurchaseOrder(po);
 
         for (GrnRequest.Item i : req.items) {
 
@@ -79,8 +83,8 @@ public class GrnService {
 
         GrnResponse res = new GrnResponse();
         res.id = savedGrn.getId();
-        res.supplierName = savedGrn.getSupplierName();
         res.receivedAt = savedGrn.getReceivedAt().toString();
+        res.supplierName = savedGrn.getPurchaseOrder().getSupplierName();
 
         return res;
     }
@@ -88,15 +92,12 @@ public class GrnService {
     @Transactional
     public GrnResponse createFromPo(GrnRequest req) {
 
-        System.out.println("GRN START");
 
-        System.out.println("PO ID = " + req.purchaseOrderId);
+
 
         PurchaseOrderEntity po = poRepo.findByIdWithItems(req.purchaseOrderId)
                 .orElseThrow(() -> new RuntimeException("PO NOT FOUND"));
 
-        System.out.println("PO STATUS = " + po.getStatus());
-        System.out.println("PO ITEMS SIZE = " + po.getItems().size());
 
 
 
@@ -109,8 +110,7 @@ public class GrnService {
 
         for (GrnRequest.Item i : req.items) {
 
-            System.out.println("PROCESSING PRODUCT ID = " + i.productId);
-            System.out.println("QTY = " + i.quantity);
+
 
 
             PurchaseOrderItemEntity poItem = po.findItemByProduct(i.productId);
@@ -122,7 +122,7 @@ public class GrnService {
 
 
             ProductEntity product = productRepo.findByIdForUpdate(i.productId).get();
-            System.out.println("CURRENT STOCK = " + product.getCurrentStock());
+
             int newStock = product.getCurrentStock() + i.quantity;
             product.setCurrentStock(newStock);
 

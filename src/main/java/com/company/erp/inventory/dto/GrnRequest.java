@@ -9,8 +9,6 @@ import java.util.List;
 
 public class GrnRequest {
 
-    @NotBlank
-    public String supplierName;
 
     @NotNull
     public Long purchaseOrderId;

@@ -15,8 +15,7 @@ public class GrnEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String supplierName;
+
 
 
     @Column(nullable = false)
@@ -53,13 +52,7 @@ public class GrnEntity {
         this.id = id;
     }
 
-    public String getSupplierName() {
-        return supplierName;
-    }
 
-    public void setSupplierName(String supplierName) {
-        this.supplierName = supplierName;
-    }
 
     public LocalDateTime getReceivedAt() {
         return receivedAt;

@@ -16,7 +16,9 @@ public class PurchaseOrderEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long supplierId;
+    @Column(nullable = false)
+    private String supplierName;
+
 
     @Enumerated(EnumType.STRING)
     private PurchaseOrderStatus status;
@@ -34,6 +36,15 @@ public class PurchaseOrderEntity {
 
     // getters & setters
 
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
     public Long getId() {
         return id;
     }
@@ -42,13 +53,7 @@ public class PurchaseOrderEntity {
         this.id = id;
     }
 
-    public Long getSupplierId() {
-        return supplierId;
-    }
 
-    public void setSupplierId(Long supplierId) {
-        this.supplierId = supplierId;
-    }
 
     public PurchaseOrderStatus getStatus() {
         return status;
