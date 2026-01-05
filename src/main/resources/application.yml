@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: erp
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/erp
+    username: erp_user
+    password: erp_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+jwt:
+  secret: 4f6b8c9d2a1e7b5c9f3e6d8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8
+  expiration-ms: 3600000   # 1 hour
+
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.company.erp: DEBUG
