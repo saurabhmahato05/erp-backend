@@ -27,7 +27,7 @@ public class ProductController {
         return ResponseEntity.ok(service.create(req));
     }
 
-    @PreAuthorize("hasAnyRole('ADMIN','INVENTORY')")
+    @PreAuthorize("hasAnyRole('ADMIN','INVENTORY', 'PURCHASE')")
     @GetMapping
     public ResponseEntity<List<ProductResponse>> getAll() {
         return ResponseEntity.ok(service.getAll());

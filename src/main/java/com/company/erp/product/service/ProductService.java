@@ -29,7 +29,9 @@ public class ProductService {
 
         ProductEntity p = new ProductEntity();
         mapToEntity(req, p);
+        p.setCurrentStock(0);
         ProductEntity saved = repo.save(p);
+
 
         return mapToResponse(saved);
     }
@@ -82,6 +84,7 @@ public class ProductService {
         r.sku = p.getSku();
         r.unitPrice = p.getUnitPrice();
         r.reorderLevel = p.getReorderLevel();
+        r.currentStock = p.getCurrentStock();
         return r;
     }
 }

@@ -1,5 +1,7 @@
 package com.company.erp.product.dto;
 
+import jakarta.persistence.Column;
+
 import java.math.BigDecimal;
 
 public class ProductResponse {
@@ -9,4 +11,7 @@ public class ProductResponse {
     public String sku;
     public BigDecimal unitPrice;
     public Integer reorderLevel;
+
+    @Column(nullable = false)
+    public Integer currentStock = 0;
 }

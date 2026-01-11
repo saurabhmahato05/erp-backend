@@ -18,7 +18,7 @@ public class InvoiceController {
     }
 
     @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT')")
-    @PostMapping("/sales-order/{salesOrderId}")
+    @PostMapping("/{salesOrderId}")
     public ResponseEntity<InvoiceResponse> generate(
             @PathVariable Long salesOrderId) {
 

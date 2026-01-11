@@ -27,8 +27,8 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "is_active")
     private Boolean active = true;
 
-    @Column(nullable = false)
-    private Integer currentStock;
+    @Column(name = "current_stock", nullable = false)
+    private Integer currentStock = 0;
 
 
 
